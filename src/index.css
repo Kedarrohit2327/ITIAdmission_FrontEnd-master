@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --header-gradient-1: linear-gradient(120deg,
+        #1d4ed8 0%,
+        #3730a3 45%,
+        #4f46e5 100%);
+    /* blue/indigo — wizard, modal */
+    --header-gradient-2: linear-gradient(120deg,
+        #b45309 0%,
+        #d97706 45%,
+        #f59e0b 100%);
+    /* amber — registration form */
+    --submit-button-gradient: linear-gradient(120deg, #2563eb 0%, #7c3aed 100%);
+
+    /* Header */
+    --bg-color-top-header: #1c1c1e;
+    --border-color-top-header: #b5b0b0;
+    --font-color-top-header: #ffffff;
+    --bg-color-header: #ffffff;
+    --font-color-header: #15133c;
+
+    /* Menu */
+    --bg-color-navbar: #006fa1;
+    --bg-color-navbar-mobile: #005a82;
+    --font-color-navbar: #ffffff;
+    --bg-color-nav-link-hover: #005a82;
+    /*--bg-color-nav-link-active: #00aeef;*/
+    --bg-color-child-nav: #ffffff;
+    --bg-color-child-nav-link: #ffffff;
+    --bg-color-child-nav-link-hover: #e6f4fa;
+    --font-color-child-nav-link: #1f2937;
+    --font-color-child-nav-link-hover: #006fa1;
+    --border-color-child-navbar: #cfe8f3;
+
+    /* Footer */
+    --bg-color-footer: #15133c;
+    --font-color-footer: #ffffff;
+    --font-color-footer-link-hover: #60a5fa;
+
+    /* Announcement */
+    --bg-color-announcement: #fffdfb;
+    --border-color-announcement: #f59e0b;
+    --bg-color-announcement-header: #f59e0b;
+    --font-color-announcement-header: #ffffff;
+    --font-color-announcement: #15133c;
+    --bg-color-announcement-new: #dc2626;
+    --font-color-announcement-new: #ffffff;
+
+    /* Ministers Profile */
+    --bg-color-minister: #f9fafb;
+    --border-color-minister: #d1d5dc;
+    --border-offset-color-minister: #ffffff;
+    --font-color-minister: #15133c;
+    --bg-color-minister-img: #f9fafb;
+
+    /* Notifications */
+    --bg-color-notification: #f3f4f6;
+    --bg-color-notification-hover: #f9fafb;
+    --bg-color-notification-item: #ffffff;
+    --border-color-notification: #d1d5dc;
+    --font-color-notification: #15133c;
+
+    /* Card */
+    --bg-color-card-header: #f3f4f6;
+    --bg-color-card-body: #ffffff;
+    --bg-color-card-footer: #f3f4f6;
+    --font-color-card: #15133c;
+
+    /* Carousel */
+    --bg-color-carousel: #ffffff;
+    --border-color-carousel: #d1d5dc;
+    --font-color-carousel: #15133c;
+
+    /* Login Box */
+    --bg-color-login-box-header: #f59e0b;
+    --bg-color-login-box-header-hover: #ea580c;
+    --font-color-login-box-header: #ffffff;
+    --border-color-login-box: #f59e0b;
+    --bg-color-login-box: #fffdfb;
+
+    --bg-color-login-container: #2b2016;
+
+    --border-color-login-container: #ffffff;
+    --box-shadow-login-container: #3333334a;
+    --box-shadow-login-container-login-title: #3333334a;
+  }
+
+  [data-theme="theme-dark"] {
+    --bg-color-top-header: #595959;
+    --border-color-top-header: #ffffff;
+    --font-color-top-header: #ffff00;
+    --bg-color-header: #000000;
+    --font-color-header: #ffff00;
+
+    --bg-color-navbar: #595959;
+  }
+
+  [data-theme="theme-red"] {
+    --bg-color-top-header: #f1eee9;
+    --border-color-top-header: #b5b0b0;
+    --font-color-top-header: #15133c;
+    --bg-color-header: #ffffff;
+    --font-color-header: #15133c;
+
+    --bg-color-navbar: #15133c;
+  }
+
+  [data-theme="theme-green"] {
+    --bg-color-top-header: #f1eee9;
+    --border-color-top-header: #b5b0b0;
+    --font-color-top-header: #15133c;
+    --bg-color-header: #ffffff;
+    --font-color-header: #15133c;
+
+    --bg-color-navbar: #15133c;
+  }
+
+  [data-theme="theme-orange"] {
+    --bg-color-top-header: #f1eee9;
+    --border-color-top-header: #b5b0b0;
+    --font-color-top-header: #15133c;
+    --bg-color-header: #ffffff;
+    --font-color-header: #15133c;
+
+    --bg-color-navbar: #15133c;
+  }
+
+  body {
+    font-family: "Poppins", "sans-serif";
+    font-size: 14px;
+  }
+}
+
+@layer components {}
+
+@layer utilities {
+  .paused {
+    animation-play-state: paused;
+  }
+
+  .animate-marquee {
+    animation: marquee linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes blink-soft {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blink-new {
+      animation: none;
+    }
+  }
+
+  .blink-new {
+    animation: blink-soft 1.4s ease-in-out infinite;
+  }
+
+  @keyframes scrollUp {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes dotBounce {
+
+    0%,
+    80%,
+    100% {
+      transform: scale(0);
+    }
+
+    40% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes colorShift {
+    0% {
+      background-color: #3b82f6;
+    }
+
+    /* blue */
+    33% {
+      background-color: #22c55e;
+    }
+
+    /* green */
+    66% {
+      background-color: #a855f7;
+    }
+
+    /* purple */
+    100% {
+      background-color: #3b82f6;
+    }
+  }
+
+  .loader-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    animation:
+      dotBounce 1.4s infinite ease-in-out,
+      colorShift 3s infinite linear;
+  }
+
+  .loader-dot.delay-1 {
+    animation-delay: 0.15s, 0s;
+  }
+
+  .loader-dot.delay-2 {
+    animation-delay: 0.3s, 0s;
+  }
+}
+
+.print-watermark {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-watermark {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 20pt;
+    font-weight: 900;
+    color: #a1a1a1;
+    /* solid grey — no rgba, no transparency issues */
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+    letter-spacing: 6px;
+    /* width: 320px; 
+    height: auto; */
+    opacity: 0.5;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+@page {
+  margin-bottom: 10mm;
+
+  @bottom-left {
+    content: var(--print-website-url);
+    font-size: 9pt;
+    color: #555;
+    font-family: Poppins;
+  }
+
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-size: 9pt;
+    color: #555;
+    font-family: Poppins;
+  }
+}
